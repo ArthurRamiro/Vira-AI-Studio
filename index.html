@@ -32,16 +32,22 @@
                 <span>Vira</span>
             </div>
 
-            <nav class="nav-links">
+            <nav id="nav-menu" class="nav-links">
                 <a href="#home" class="nav-link">Home</a>
                 <a href="#app" class="nav-link">Aplicação</a>
                 <a href="#product" class="nav-link">Produto</a>
                 <a href="#features" class="nav-link">Funcionalidades</a>
+                <button id="close-menu" class="icon-btn mobile-only" style="position: absolute; top: 20px; right: 20px;">
+                    <i data-lucide="x"></i>
+                </button>
             </nav>
 
             <div class="header-actions">
                 <button id="theme-toggle" class="icon-btn" title="Alternar Tema">
                     <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+                <button id="menu-toggle" class="icon-btn mobile-only" title="Menu">
+                    <i data-lucide="menu"></i>
                 </button>
             </div>
         </div>
@@ -274,6 +280,18 @@
         document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el => observer.observe(el));
 
         // --- SISTEMA DE NAVEGAÇÃO ATIVA (SCROLLSPY) ---
+        const navMenu = document.getElementById('nav-menu');
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
+        if (closeMenu) closeMenu.addEventListener('click', toggleMenu);
+
         const navObserverOptions = {
             threshold: 0.5,
             rootMargin: "-80px 0px -20% 0px" // Compensa o header e antecipa a transição
@@ -300,6 +318,10 @@
                 const target = document.querySelector(targetId);
                 
                 if (target) {
+                    // Fecha o menu mobile se estiver aberto
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+
                     // Atualiza classe ativa manualmente para feedback imediato
                     document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
                     this.classList.add('active');

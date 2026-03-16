@@ -13,7 +13,7 @@ O **Vira** é uma plataforma web experimental desenvolvida para redefinir como c
 - **Detecção de Picos de Engajamento:** Identifica segmentos de 30 a 60 segundos com maior potencial de viralização.
 - **Integração com Gemini API:** Utiliza o modelo `gemini-2.5-flash` para processamento de linguagem natural e decisão editorial.
 - **Upload via Cloudinary:** Gerenciamento robusto de arquivos de vídeo e transcrição automática de áudio.
-- **Interface Premium:** Design moderno com suporte a Dark/Light mode, animações fluidas com GSAP e ícones Lucide.
+- **Interface Premium & Responsiva:** Design moderno com suporte a Dark/Light mode, animações fluidas com GSAP e navegação adaptada para dispositivos móveis (Mobile Drawer).
 - **Preview e Exportação:** Visualize o clipe gerado e faça o download diretamente para postar em suas redes sociais.
 
 ---
