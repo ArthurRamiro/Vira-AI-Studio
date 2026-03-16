@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vira — Insights de Vídeo Viral com IA</title>
+    <meta name="description" content="Redefinindo como criadores encontram momentos virais com Inteligência Artificial.">
+    
+    <!-- Scripts & Fontes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://upload-widget.cloudinary.com/latest/global/all.js" type="text/javascript"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Fundo Premium -->
+    <div class="bg-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header id="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+                </div>
+                <span>Vira</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#app" class="nav-link">Aplicação</a>
+                <a href="#product" class="nav-link">Produto</a>
+                <a href="#features" class="nav-link">Funcionalidades</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" title="Alternar Tema">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Seção Home -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="heading-xl fade-up" style="margin-bottom: 24px;">Transforme seus vídeos em sucessos virais.</h1>
+                <p class="text-secondary fade-up" style="font-size: 1.25rem; margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Utilize a potência da Inteligência Artificial para identificar instantaneamente os momentos mais envolventes do seu conteúdo.
+                </p>
+                <div class="fade-up">
+                    <a href="#app" class="button button-primary">Começar agora</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Aplicação -->
+        <section id="app">
+            <div style="text-align: center;">
+                <p class="text-label" style="margin-bottom: 8px;">Vira AI Studio</p>
+                <h2 class="heading-lg">O seu laboratório de conteúdo viral</h2>
+            </div>
+            
+            <div class="workspace">
+                <div class="input-container fade-up">
+                    <i data-lucide="key"></i>
+                    <input id="api-key" type="password" placeholder="Cole sua chave da API Gemini..." />
+                </div>
+
+                <div class="stage fade-up">
+                    <!-- Estado Inicial / Dropzone -->
+                    <div id="dropzone" class="dropzone">
+                        <div class="logo-icon" style="width: 64px; height: 64px; border-radius: 16px;">
+                            <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 8px;">Clique para carregar o vídeo</h3>
+                            <p class="text-tertiary">MP4, MOV ou WebM (Máx 100MB)</p>
+                        </div>
+                        <button id="upload-trigger" class="button button-primary" style="margin-top: 10px;">
+                            Selecionar Arquivo
+                        </button>
+                    </div>
+
+                    <!-- Estado de Análise (Oculto) -->
+                    <div id="analysis-state" class="ai-loader hidden">
+                        <div class="wave-container">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <h3 id="analysis-text" class="heading-sm">Analisando estrutura do vídeo...</h3>
+                        <p class="text-tertiary" id="analysis-subtext">Isso geralmente leva cerca de um minuto.</p>
+                    </div>
+
+                    <!-- Estado de Preview (Oculto) -->
+                    <div id="video-container" class="video-preview">
+                        <video id="video-element" controls></video>
+                    </div>
+                    </div>
+
+                    <!-- Metadados de Resultados (Oculto) -->
+                    <div id="results-meta" class="results-header">
+                        <div style="text-align: left;">
+                            <p class="text-label">Momento Viral Encontrado</p>
+                            <h2 class="heading-lg">Clipe de Engajamento Máximo</h2>
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button id="share-btn" class="icon-btn" title="Compartilhar"><i data-lucide="share-2"></i></button>
+                            <button id="download-btn" class="button button-primary"><i data-lucide="download"></i> Baixar Clipe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Produto -->
+        <section id="product" class="container">
+            <div class="product-showcase">
+                <div class="product-text reveal-left">
+                    <p class="text-label" style="margin-bottom: 16px;">Inteligência Pura</p>
+                    <h2 class="heading-lg" style="margin-bottom: 24px;">Onde a Criatividade encontra a Automação.</h2>
+                    <p class="text-secondary" style="font-size: 1.1rem; margin-bottom: 32px;">
+                        Vira não é apenas um cortador de vídeos. É um motor de análise semântica que entende o contexto, o tom e o engajamento humano para entregar o clipe perfeito.
+                    </p>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+                        <li style="display: flex; align-items: center; gap: 12px;">
+                            <i data-lucide="check-circle-2" class="text-primary w-5 h-5"></i>
+                            <span>Processamento em Tempo Real</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px;">
+                            <i data-lucide="check-circle-2" class="text-primary w-5 h-5"></i>
+                            <span>Detecção de Picos de Audiência</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="product-visual reveal-right">
+                    <!-- Badges de Inteligência Alinhados Verticalmente -->
+                    <div class="floating-element">
+                        <i data-lucide="sparkles" class="w-4 h-4 inline mr-2" style="vertical-align: middle;"></i> Viralidade detectada
+                    </div>
+                    <div class="floating-element">
+                        <i data-lucide="brain" class="w-4 h-4 inline mr-2" style="vertical-align: middle;"></i> Análise Semântica
+                    </div>
+                    <div class="floating-element">
+                        <i data-lucide="scissors" class="w-4 h-4 inline mr-2" style="vertical-align: middle;"></i> Corte de Precisão 9:16
+                    </div>
+                    <div class="floating-element">
+                        <i data-lucide="trending-up" class="w-4 h-4 inline mr-2" style="vertical-align: middle;"></i> Engajamento +85%
+                    </div>
+                    <div class="floating-element">
+                        <i data-lucide="maximize" class="w-4 h-4 inline mr-2" style="vertical-align: middle;"></i> Otimização de Retenção
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Funcionalidades -->
+        <section id="features" class="container" style="text-align: center;">
+            <p class="text-label" style="margin-bottom: 16px;">Funcionalidades</p>
+            <h2 class="heading-lg">Tudo o que você precisa para dominar as redes.</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card reveal-up" style="transition-delay: 0.1s;">
+                    <i data-lucide="zap"></i>
+                    <h3>Análise Instantânea</h3>
+                    <p class="text-secondary">Nossa IA escaneia horas de conteúdo em segundos, identificando padrões de sucesso.</p>
+                </div>
+                <div class="feature-card reveal-up" style="transition-delay: 0.2s;">
+                    <i data-lucide="target"></i>
+                    <h3>Foco no Engajamento</h3>
+                    <p class="text-secondary">Algoritmos treinados nos vídeos mais virais da história da internet.</p>
+                </div>
+                <div class="feature-card reveal-up" style="transition-delay: 0.3s;">
+                    <i data-lucide="layout"></i>
+                    <h3>Exportação Inteligente</h3>
+                    <p class="text-secondary">Receba seu vídeo já cortado e pronto para o post, sem necessidade de edição manual.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer style="padding: 80px 0; border-top: 1px solid var(--border);">
+        <div class="container" style="text-align: center;">
+            <p style="margin-bottom: 4px; color: var(--text-secondary);">&copy; 2026 Vira AI. Criado durante o NLW Operator.</p>
+            <p style="margin-bottom: 32px; color: var(--text-secondary);">por Arthur Ramiro Martins</p>
+            <div style="display: flex; justify-content: center; gap: 24px;">
+                <a href="https://www.linkedin.com/in/arthur-ramiro-4011322a1/" target="_blank" class="social-link" title="LinkedIn">
+                    <i data-lucide="linkedin"></i>
+                </a>
+                <a href="https://github.com/ArthurRamiro" target="_blank" class="social-link" title="GitHub">
+                    <i data-lucide="github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sistema de Notificação Simples -->
+    <div id="toast" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--accent); color: var(--accent-foreground); padding: 12px 24px; border-radius: 100px; font-weight: 600; box-shadow: var(--shadow-lg); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000; pointer-events: none;">
+        Mensagem aqui
+    </div>
+
+    <script>
+        // --- CONFIGURAÇÃO E ESTADO ---
+        const CONFIG = {
+            cloudName: 'dhjwlnz7l',
+            uploadPreset: 'upload_nlw',
+            model: "gemini-2.5-flash"
+        };
+
+        const state = {
+            publicId: '',
+            transcriptionURL: '',
+            videoURL: '',
+            theme: localStorage.getItem('theme') || 'dark'
+        };
+
+        // --- ELEMENTOS DA UI ---
+        const el = {
+            apiKey: document.getElementById('api-key'),
+            dropzone: document.getElementById('dropzone'),
+            uploadTrigger: document.getElementById('upload-trigger'),
+            analysisState: document.getElementById('analysis-state'),
+            analysisText: document.getElementById('analysis-text'),
+            videoContainer: document.getElementById('video-container'),
+            videoElement: document.getElementById('video-element'),
+            resultsMeta: document.getElementById('results-meta'),
+            themeToggle: document.getElementById('theme-toggle'),
+            themeIcon: document.getElementById('theme-icon'),
+            header: document.getElementById('header'),
+            toast: document.getElementById('toast')
+        };
+
+        // --- INICIALIZAÇÃO ---
+        lucide.createIcons();
+        document.documentElement.setAttribute('data-theme', state.theme);
+        updateThemeIcon();
+
+        // Animação de Entrada GSAP
+        const entrance = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.2 } });
+        entrance.from("header", { y: -20, opacity: 0 })
+                .to(".fade-up", { y: 0, opacity: 1, stagger: 0.1 }, "-=0.8");
+
+        // Animações de Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('reveal-left')) {
+                        gsap.fromTo(entry.target, { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out" });
+                    } else if (entry.target.classList.contains('reveal-right')) {
+                        gsap.fromTo(entry.target, { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: "power3.out" });
+                    } else if (entry.target.classList.contains('reveal-up')) {
+                        gsap.fromTo(entry.target, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.2 });
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el => observer.observe(el));
+
+        // --- SISTEMA DE NAVEGAÇÃO ATIVA (SCROLLSPY) ---
+        const navObserverOptions = {
+            threshold: 0.5,
+            rootMargin: "-80px 0px -20% 0px" // Compensa o header e antecipa a transição
+        };
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                    });
+                }
+            });
+        }, navObserverOptions);
+
+        document.querySelectorAll('section[id]').forEach(section => navObserver.observe(section));
+
+        // Scroll Suave para Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                
+                if (target) {
+                    // Atualiza classe ativa manualmente para feedback imediato
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Efeito de rolagem no cabeçalho
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) el.header.classList.add('scrolled');
+            else el.header.classList.remove('scrolled');
+        });
+
+        // --- LÓGICA DE TEMA ---
+        el.themeToggle.addEventListener('click', () => {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', state.theme);
+            localStorage.setItem('theme', state.theme);
+            updateThemeIcon();
+            
+            // Transição visual suave
+            gsap.fromTo("body", { backgroundColor: state.theme === 'dark' ? '#fff' : '#000' }, { backgroundColor: state.theme === 'dark' ? '#000' : '#fff', duration: 0.5 });
+        });
+
+        function updateThemeIcon() {
+            el.themeIcon.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        // --- UTILITÁRIOS ---
+        function showToast(message) {
+            el.toast.innerText = message;
+            el.toast.style.transform = 'translateX(-50%) translateY(0)';
+            setTimeout(() => {
+                el.toast.style.transform = 'translateX(-50%) translateY(100px)';
+            }, 3000);
+        }
+
+        // --- LÓGICA PRINCIPAL ---
+        const app = {
+            // Aguarda a geração da transcrição pelo Cloudinary
+            waitForTranscription: async () => {
+                const maxAttempts = 30;
+                const delay = 3000; // Aumentado para 3s para evitar spam
+                for (let i = 1; i <= maxAttempts; i++) {
+                    const url = `https://res.cloudinary.com/${CONFIG.cloudName}/raw/upload/v${Date.now()}/${state.publicId}.transcript`;
+                    try {
+                        const response = await fetch(url);
+                        if (response.ok) {
+                            state.transcriptionURL = url;
+                            return true;
+                        }
+                    } catch (e) { console.log("Tentativa falhou", e); }
+                    if (i < maxAttempts) await new Promise(r => setTimeout(r, delay));
+                }
+                return false;
+            },
+
+            // Envia a transcrição para o Gemini encontrar o momento viral
+            getViralMoment: async () => {
+                const transcriptionResponse = await fetch(state.transcriptionURL);
+                const transcription = await transcriptionResponse.text();
+                const apiKey = el.apiKey.value;
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.model}:generateContent?key=${apiKey}`;
+
+                const prompt = `Função: Editor de Vídeo Profissional. Tarefa: Analisar a transcrição e identificar o segmento de 30 a 60 segundos mais engajador. Formato: Retorne APENAS "so_<inicio>,eo_<fim>". Exemplo: so_10,eo_45. Transcrição: ${transcription}`;
+
+                const response = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+
+                const data = await response.json();
+                if (!data.candidates || !data.candidates[0].content.parts[0].text) {
+                    throw new Error("A IA não conseguiu processar o vídeo.");
+                }
+                const raw = data.candidates[0].content.parts[0].text;
+                return raw.replace(/```/g, "").replace(/json/g, "").trim();
+            }
+        };
+
+        // Widget de Upload do Cloudinary
+        const widget = cloudinary.createUploadWidget({
+            cloudName: CONFIG.cloudName,
+            uploadPreset: CONFIG.uploadPreset,
+            theme: "minimal",
+            language: "pt", // Força idioma do widget se suportado
+            styles: {
+                palette: {
+                    window: "#000000",
+                    sourceList: "#000000",
+                    activeTab: "#FFFFFF",
+                    action: "#FFFFFF",
+                    inactiveTabIcon: "#666666",
+                    menuIcons: "#666666",
+                    link: "#FFFFFF",
+                    textDark: "#000000",
+                    textLight: "#FFFFFF",
+                    mainShadow: "#000000",
+                    background: "#000000"
+                }
+            }
+        }, async (error, result) => {
+            if (!error && result && result.event === "success") {
+                state.publicId = result.info.public_id;
+                transitionToAnalysis();
+
+                try {
+                    updateStatus("Escaneando assinatura do vídeo...", "Extraindo dados de áudio");
+                    const ready = await app.waitForTranscription();
+                    if (!ready) throw new Error("A transcrição demorou demais. Tente novamente.");
+
+                    updateStatus("Inteligência em ação...", "Detectando picos emocionais");
+                    const moment = await app.getViralMoment();
+                    state.videoURL = `https://res.cloudinary.com/${CONFIG.cloudName}/video/upload/${moment}/${state.publicId}.mp4`;
+
+                    transitionToResult(state.videoURL);
+                } catch (e) {
+                    showToast(e.message || "Ocorreu um erro inesperado.");
+                    resetUI();
+                }
+            }
+        });
+
+        // --- TRANSIÇÕES DE UI ---
+        function transitionToAnalysis() {
+            gsap.to(el.dropzone, { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
+                el.dropzone.classList.add('hidden');
+                el.analysisState.classList.remove('hidden');
+                gsap.fromTo(el.analysisState, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 });
+            }});
+        }
+
+        function updateStatus(principal, sub) {
+            el.analysisText.innerText = principal;
+            document.getElementById('analysis-subtext').innerText = sub;
+        }
+
+        function transitionToResult(url) {
+            gsap.to(el.analysisState, { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
+                el.analysisState.classList.add('hidden');
+                el.videoContainer.classList.remove('hidden');
+                el.videoElement.src = url;
+                gsap.fromTo(el.videoContainer, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.8 });
+                el.resultsMeta.classList.add('active');
+                showToast("Seu clipe viral está pronto!");
+            }});
+        }
+
+        function resetUI() {
+            el.analysisState.classList.add('hidden');
+            el.videoContainer.classList.add('hidden');
+            el.resultsMeta.classList.remove('active');
+            el.dropzone.classList.remove('hidden');
+            el.dropzone.style.opacity = 1;
+            el.dropzone.style.transform = 'none';
+        }
+
+        // --- EVENTOS DE BOTÕES (FUNCIONALIDADE) ---
+        
+        // Gatilho de Upload
+        el.uploadTrigger.addEventListener('click', () => {
+            if (!el.apiKey.value) {
+                gsap.to(el.apiKey, { x: 10, repeat: 3, yoyo: true, duration: 0.1 });
+                el.apiKey.focus();
+                showToast("Insira sua chave API primeiro.");
+                return;
+            }
+            widget.open();
+        });
+
+        // Botão de Download
+        document.getElementById('download-btn').addEventListener('click', () => {
+            if (!state.videoURL) return;
+            const a = document.createElement('a');
+            a.href = state.videoURL;
+            a.download = `Vira-Clip-${state.publicId}.mp4`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast("Iniciando download...");
+        });
+
+        // Botão de Compartilhar
+        document.getElementById('share-btn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Meu momento viral no Vira AI',
+                        text: 'Confira esse clipe incrível que a IA do Vira encontrou!',
+                        url: state.videoURL
+                    });
+                } catch (e) { console.log("Compartilhamento cancelado", e); }
+            } else {
+                navigator.clipboard.writeText(state.videoURL);
+                showToast("Link copiado para a área de transferência!");
+            }
+        });
+
+        // Botões de Navegação (Placeholders Funcionais)
+        document.querySelectorAll('.footer-link').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Funcionalidade em desenvolvimento.");
+            });
+        });
+    </script>
+</body>
+
+</html>
